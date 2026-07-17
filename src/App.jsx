@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
-import { FinalCta } from "./components/FinalCta";
-import { Hero } from "./components/Hero";
-import { HighlightsCarousel } from "./components/HighlightsCarousel";
+import { RecoveryHero } from "./components/RecoveryHero";
+import { RecoveryJourney } from "./components/RecoveryJourney";
+import { RecoveryWaitlist } from "./components/RecoveryWaitlist";
 
 const BASE_WAITLIST_COUNT = 1284;
 
@@ -14,9 +14,9 @@ export function App() {
   return (
     <div className="site-shell">
       <main>
-        <Hero />
-        <HighlightsCarousel />
-        <FinalCta
+        <RecoveryHero />
+        <RecoveryJourney />
+        <RecoveryWaitlist
           waitlistCount={waitlistCount}
           onCountGrowth={incrementWaitlist}
           onJoined={incrementWaitlist}
