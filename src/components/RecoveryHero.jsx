@@ -3,10 +3,19 @@ export function RecoveryHero() {
 
   return (
     <section className="recovery-hero" id="top">
-      <picture className="recovery-hero__media">
-        <source media="(max-width: 700px)" srcSet={`${base}assets/somni-recovery-hero-mobile.png`} />
-        <img src={`${base}assets/somni-recovery-hero-wide.png`} alt="A man and woman resting in grass with a glowing Somni between them" decoding="async" fetchPriority="high" />
-      </picture>
+      <video
+        className="recovery-hero__media"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster={`${base}assets/somni-recovery-hero-wide.png`}
+        aria-hidden="true"
+      >
+        <source media="(max-width: 700px)" src={`${base}assets/somni-hero-mobile-v2.mp4`} type="video/mp4" />
+        <source src={`${base}assets/somni-hero-wide-v2.mp4`} type="video/mp4" />
+      </video>
       <div className="recovery-hero__veil" />
 
       <header className="recovery-nav">
@@ -17,17 +26,15 @@ export function RecoveryHero() {
         <a className="nav-pill" href="#waitlist">Join the waitlist</a>
       </header>
 
-      <div className="recovery-hero__content glass-panel">
-        <p className="product-name">SOMNI</p>
-        <h1>Recovery,<br />while you rest.</h1>
-        <p className="hero-deck">An AI-powered bedside companion that learns your rhythm and coordinates sound, light and scent to support overnight recovery.</p>
+      <div className="recovery-hero__content">
+        <h1>Sleep, shaped<br />around you.</h1>
+        <p className="hero-deck">Powered by bio OS, Somni learns from your body and bedroom — then brings sound, light and scent together to help you sleep and wake restored.</p>
         <div className="hero-actions">
           <a className="recovery-button recovery-button--light" href="#waitlist">Join the waitlist <span aria-hidden="true">↗</span></a>
-          <small>Free early access.<br />No payment required.</small>
         </div>
       </div>
 
-      <a className="scroll-cue" href="#recovery-rhythm" aria-label="Explore Somni's recovery rhythm"><span />Explore the rhythm</a>
+      <a className="scroll-cue" href="#recovery-rhythm" aria-label="Explore how Somni works"><span />See how it works</a>
     </section>
   );
 }

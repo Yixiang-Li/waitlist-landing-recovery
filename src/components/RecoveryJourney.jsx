@@ -1,63 +1,66 @@
-const stages = [
+import { Fragment } from "react";
+import { FeatureDataPanel } from "./FeatureDataPanel";
+import { SectionTransition } from "./SectionTransition";
+
+const features = [
   {
-    number: "01",
-    title: "Settle",
-    body: "Sound and scent help the day fall away, creating space to truly switch off.",
+    id: "learning",
+    eyebrow: "01 — Learns night after night.",
+    title: "Your room learns your rhythm.",
+    body: "Somni’s bio OS learns from physiological and environmental signals. Night after night, it refines what helps you settle, stay asleep and wake restored.",
+    desktop: "assets/features/learning-desktop-background-v3.png",
+    mobile: "assets/features/learning-mobile-background-v3.png",
+    alt: "Somni learning beside a sleeping woman, with a night-by-night adaptation timeline.",
+    dataPanel: "learning",
   },
   {
-    number: "02",
-    title: "Restore",
-    body: "Somni learns your rhythm and adapts your environment as the night unfolds.",
+    id: "environment",
+    eyebrow: "02 — Sound. Light. Scent. One environment.",
+    title: "Your whole night, in sync.",
+    body: "Somni coordinates sound, light and scent as one responsive sleep environment — shifting with you from wind-down to deep night to wake-up.",
+    desktop: "assets/features/environment-desktop-background-v2.png",
+    mobile: "assets/features/environment-mobile-background-v2.png",
+    alt: "Somni coordinating sound, light and scent throughout the night beside a sleeping man.",
+    dataPanel: "environment",
   },
   {
-    number: "03",
-    title: "Return",
-    body: "Light shifts gently toward morning, so waking feels less abrupt and more natural.",
+    id: "effortless",
+    eyebrow: "03 — Nothing to manage.",
+    title: "All that intelligence. None of the work.",
+    body: "No wearables. No app rituals. Nothing to remember. Somni works quietly from your bedside, even while you sleep.",
+    desktop: "assets/features/effortless-desktop-retina.webp",
+    mobile: "assets/features/effortless-mobile-retina.webp",
+    alt: "Somni working quietly from a bedside table while a man sleeps without a wearable.",
   },
 ];
 
 export function RecoveryJourney() {
-  return (
-    <section className="recovery-journey" id="recovery-rhythm" aria-labelledby="recovery-title">
-      <div className="ambient-orb ambient-orb--one" />
-      <div className="ambient-orb ambient-orb--two" />
-      <div className="journey-heading">
-        <p className="soft-kicker">YOUR RECOVERY RHYTHM</p>
-        <h2 id="recovery-title">From switched on<br />to restored.</h2>
-        <p>Somni turns the hours you already spend resting into a responsive recovery environment.</p>
-      </div>
+  const base = import.meta.env.BASE_URL;
 
-      <div className="journey-glass">
-        <div className="journey-wave" aria-hidden="true">
-          <svg viewBox="0 0 1200 260" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="recoveryWave" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#d5fff2" />
-                <stop offset=".48" stopColor="#a8d8cf" />
-                <stop offset="1" stopColor="#f2e3b9" />
-              </linearGradient>
-              <filter id="recoveryGlow" x="-20%" y="-100%" width="140%" height="300%">
-                <feGaussianBlur stdDeviation="9" result="blur" />
-                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-            </defs>
-            <path d="M0 142 C150 94 275 184 420 141 S700 90 835 137 S1050 173 1200 98" filter="url(#recoveryGlow)" />
-          </svg>
-        </div>
-        <div className="journey-stages">
-          {stages.map((stage) => (
-            <article className="journey-stage" key={stage.number}>
-              <span>{stage.number}</span>
-              <div className="stage-dot" aria-hidden="true" />
-              <h3>{stage.title}</h3>
-              <p>{stage.body}</p>
-            </article>
-          ))}
-        </div>
-        <div className="journey-signals" aria-label="Somni recovery signals">
-          <span>AI-personalized</span><span>Sound</span><span>Light</span><span>Scent</span>
-        </div>
-      </div>
+  return (
+    <section className="feature-story" id="recovery-rhythm" aria-labelledby="feature-story-title">
+      <h2 className="sr-only" id="feature-story-title">How Somni cares for your sleep</h2>
+
+      {features.map((feature, index) => (
+        <Fragment key={feature.id}>
+          <article className={`feature-panel feature-panel--${feature.id}`} id={`feature-${feature.id}`}>
+            <picture className="feature-panel__media">
+              <source media="(max-width: 700px)" srcSet={`${base}${feature.mobile}`} />
+              <img src={`${base}${feature.desktop}`} alt={feature.alt} loading="lazy" decoding="async" />
+            </picture>
+            <div className="feature-panel__copy">
+              <p>{feature.eyebrow}</p>
+              <h3>{feature.title}</h3>
+              <p>{feature.body}</p>
+            </div>
+          </article>
+          {index < features.length - 1 && (
+            <SectionTransition tone={index === 0 ? "learning" : "environment"}>
+              {feature.dataPanel && <FeatureDataPanel type={feature.dataPanel} />}
+            </SectionTransition>
+          )}
+        </Fragment>
+      ))}
     </section>
   );
 }
