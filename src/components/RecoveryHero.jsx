@@ -23,14 +23,14 @@ export function RecoveryHero() {
           <img src={`${base}assets/fullive-mark-light.png`} alt="" />
           <span>FULLIVE</span>
         </a>
-        <a className="nav-pill" href="#waitlist">Join the waitlist</a>
+        <a className="nav-pill" href="#join-waitlist">Join the waitlist</a>
       </header>
 
       <div className="recovery-hero__content">
-        <h1>Sleep, shaped<br />around you.</h1>
-        <p className="hero-deck">Powered by bio OS, Somni learns from your body and bedroom — then brings sound, light and scent together to help you sleep and wake restored.</p>
+        <h1>Recovery begins<br />in sleep.</h1>
+        <p className="hero-deck">Somni is a contactless bedside system that learns your patterns and coordinates sound, light and scent throughout the night to support more restorative rest.</p>
         <div className="hero-actions">
-          <a className="recovery-button recovery-button--light" href="#waitlist">Join the waitlist <span aria-hidden="true">↗</span></a>
+          <a className="recovery-button recovery-button--light" href="#join-waitlist">Join the waitlist <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 

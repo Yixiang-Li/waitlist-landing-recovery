@@ -53,7 +53,9 @@ export function RecoveryWaitlist({ waitlistCount, onCountGrowth, onJoined }) {
           <AnimatedCount value={waitlistCount} onCountGrowth={onCountGrowth} />
           <span>people waiting for Somni.</span>
         </h2>
-        <WaitlistForm onJoined={onJoined} />
+        <div className="waitlist-form-anchor" id="join-waitlist">
+          <WaitlistForm onJoined={onJoined} />
+        </div>
         <p className="recovery-meta"><span>Free to join</span><span>No payment</span><span>No card required</span></p>
       </div>
 

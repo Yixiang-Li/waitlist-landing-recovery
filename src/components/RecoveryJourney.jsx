@@ -5,9 +5,9 @@ import { SectionTransition } from "./SectionTransition";
 const features = [
   {
     id: "learning",
-    eyebrow: "01 — Learns night after night.",
-    title: "Your room learns your rhythm.",
-    body: "Somni’s bio OS learns from physiological and environmental signals. Night after night, it refines what helps you settle, stay asleep and wake restored.",
+    eyebrow: "Intelligence",
+    title: "Learns night after night.",
+    body: "Somni learns what helps you settle, stay asleep and wake restored. Over time, it refines how your sleep environment responds to you.",
     desktop: "assets/features/learning-desktop-background-v3.png",
     mobile: "assets/features/learning-mobile-background-v3.png",
     alt: "Somni learning beside a sleeping woman, with a night-by-night adaptation timeline.",
@@ -15,9 +15,10 @@ const features = [
   },
   {
     id: "environment",
-    eyebrow: "02 — Sound. Light. Scent. One environment.",
-    title: "Your whole night, in sync.",
-    body: "Somni coordinates sound, light and scent as one responsive sleep environment — shifting with you from wind-down to deep night to wake-up.",
+    eyebrow: "Orchestration",
+    title: "Sound. Light. Scent.",
+    titleBreak: "One rhythm.",
+    body: "Somni coordinates sound, light and scent across the whole night—from winding down through deep night to a gentler wake.",
     desktop: "assets/features/environment-desktop-background-v2.png",
     mobile: "assets/features/environment-mobile-background-v2.png",
     alt: "Somni coordinating sound, light and scent throughout the night beside a sleeping man.",
@@ -25,9 +26,10 @@ const features = [
   },
   {
     id: "effortless",
-    eyebrow: "03 — Nothing to manage.",
-    title: "All that intelligence. None of the work.",
-    body: "No wearables. No app rituals. Nothing to remember. Somni works quietly from your bedside, even while you sleep.",
+    eyebrow: "Contactless",
+    title: "Nothing to wear.",
+    titleBreak: "Nothing to manage.",
+    body: "Contactless millimeter-wave sensing reads subtle breathing and movement from your bedside, while built-in sensors understand the room around you. No wearable. No nightly setup. Somni works quietly from your bedside while you sleep.",
     desktop: "assets/features/effortless-desktop-retina.webp",
     mobile: "assets/features/effortless-mobile-retina.webp",
     alt: "Somni working quietly from a bedside table while a man sleeps without a wearable.",
@@ -50,7 +52,7 @@ export function RecoveryJourney() {
             </picture>
             <div className="feature-panel__copy">
               <p>{feature.eyebrow}</p>
-              <h3>{feature.title}</h3>
+              <h3>{feature.title}{feature.titleBreak && <><br />{feature.titleBreak}</>}</h3>
               <p>{feature.body}</p>
             </div>
           </article>
