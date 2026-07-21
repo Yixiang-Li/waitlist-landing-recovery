@@ -8,7 +8,7 @@ export function WaitlistForm({ onJoined }) {
     event.preventDefault();
     if (!email.trim()) return;
     setJoined(true);
-    onJoined();
+    onJoined(email.trim());
   }
 
   if (joined) {

@@ -1,6 +1,14 @@
 export function RecoveryHero() {
   const base = import.meta.env.BASE_URL;
 
+  function handleWaitlistClick(event) {
+    const target = document.getElementById("waitlist-count") || document.getElementById("join-waitlist");
+    if (!target) return;
+    event.preventDefault();
+    window.history.replaceState(null, "", "#join-waitlist");
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   return (
     <section className="recovery-hero" id="top">
       <video
@@ -23,14 +31,14 @@ export function RecoveryHero() {
           <img src={`${base}assets/fullive-mark-light.png`} alt="" />
           <span>FULLIVE</span>
         </a>
-        <a className="nav-pill" href="#join-waitlist">Join the waitlist</a>
+        <a className="nav-pill" href="#join-waitlist" onClick={handleWaitlistClick}>Join the waitlist</a>
       </header>
 
       <div className="recovery-hero__content">
         <h1>Recovery begins<br />in sleep.</h1>
         <p className="hero-deck">Somni is a contactless bedside system that learns your patterns and coordinates sound, light and scent throughout the night to support more restorative rest.</p>
         <div className="hero-actions">
-          <a className="recovery-button recovery-button--light" href="#join-waitlist">Join the waitlist <span aria-hidden="true">↗</span></a>
+          <a className="recovery-button recovery-button--light" href="#join-waitlist" onClick={handleWaitlistClick}>Join the waitlist <span aria-hidden="true">↗</span></a>
         </div>
       </div>
 
