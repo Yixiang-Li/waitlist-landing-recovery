@@ -89,9 +89,12 @@ export function AnimatedCount({ value, onCountGrowth }) {
   }, [isLive, onCountGrowth, value]);
 
   return (
-    <span ref={elementRef} className={`waitlist-number${isCounting ? " is-counting" : ""}`}>
+    <span
+      ref={elementRef}
+      className={`waitlist-number${isCounting ? " is-counting" : ""}`}
+      aria-label={value.toLocaleString()}
+    >
       <span aria-hidden="true">{displayValue.toLocaleString()}</span>
-      <span className="sr-only">{value.toLocaleString()}</span>
     </span>
   );
 }

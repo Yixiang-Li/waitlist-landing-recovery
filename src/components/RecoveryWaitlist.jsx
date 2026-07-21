@@ -3,19 +3,16 @@ import { WaitlistForm } from "./WaitlistForm";
 
 const earlyAccessReasons = [
   {
-    label: "FIRST ACCESS",
-    title: "Be first in line.",
-    body: "Get priority access to Somni before the public launch.",
+    title: "Priority access",
+    body: "Be first in line before the public launch.",
   },
   {
-    label: "FOUNDING OFFER",
-    title: "More value from day one.",
-    body: "Receive a private founding-member launch offer, reserved for the waitlist.",
+    title: "A founding offer",
+    body: "A private launch offer, reserved for waitlist members.",
   },
   {
-    label: "PRIVATE TRIALS",
-    title: "A chance to try it sooner.",
-    body: "Be considered for early product trials and private feedback sessions.",
+    title: "Private trials",
+    body: "Selected members may experience Somni sooner.",
   },
 ];
 
@@ -27,17 +24,15 @@ export function RecoveryWaitlist({ waitlistCount, onCountGrowth, onJoined }) {
 
       <div className="early-access-story" aria-labelledby="early-access-title">
         <div className="early-access-story__intro">
-          <p className="soft-kicker">WAITLIST BENEFITS</p>
-          <h2 id="early-access-title">Join early.<br />Get more.</h2>
-          <p>The waitlist is more than a launch alert. It puts you first in line for Somni, a private founding-member offer and selected early trials.</p>
+          <p className="soft-kicker">WHY JOIN EARLY</p>
+          <h2 id="early-access-title">More from<br />the start.</h2>
         </div>
 
         <div className="early-access-benefits" role="list" aria-label="Waitlist benefits">
           {earlyAccessReasons.map((reason, index) => (
             <article className="early-access-benefit" role="listitem" key={reason.title}>
-              <span className="early-access-benefit__number">{index + 1}</span>
+              <span className="early-access-benefit__number">0{index + 1}</span>
               <div>
-                <p>{reason.label}</p>
                 <h3>{reason.title}</h3>
                 <p>{reason.body}</p>
               </div>
@@ -46,12 +41,12 @@ export function RecoveryWaitlist({ waitlistCount, onCountGrowth, onJoined }) {
         </div>
       </div>
 
-      <div className="recovery-waitlist__inner">
+      <div className="recovery-waitlist__inner" id="waitlist-count">
         <p className="soft-kicker">JOIN THE WAITLIST</p>
         <h2 className="recovery-count-headline">
-          <span>Join</span>
+          <span className="recovery-count-headline__lead">Join</span>
           <AnimatedCount value={waitlistCount} onCountGrowth={onCountGrowth} />
-          <span>people waiting for Somni.</span>
+          <span className="recovery-count-headline__suffix">people waiting for<br />Somni.</span>
         </h2>
         <div className="waitlist-form-anchor" id="join-waitlist">
           <WaitlistForm onJoined={onJoined} />
