@@ -4,18 +4,53 @@ const questions = [
   {
     id: "occupation",
     eyebrow: "ABOUT YOU",
-    title: "What best describes your work?",
+    title: "Which field best describes your work?",
+    hint: "Choose the closest fit. The examples are only a guide.",
     multiple: false,
     options: [
-      "Technology",
-      "Finance",
-      "Healthcare",
-      "Legal",
-      "Consulting or professional services",
-      "Creative or media",
-      "Education or research",
-      "Other",
+      {
+        value: "Technology & engineering",
+        label: "Technology & engineering",
+        description: "Software, AI, IT, hardware, product or engineering",
+      },
+      {
+        value: "Finance",
+        label: "Finance",
+        description: "Banking, investing, insurance or accounting",
+      },
+      {
+        value: "Healthcare & medicine",
+        label: "Healthcare & medicine",
+        description: "Physicians, nursing, dentistry, therapy or health services",
+      },
+      {
+        value: "Legal, policy & compliance",
+        label: "Legal, policy & compliance",
+        description: "Law, legal services, compliance or public policy",
+      },
+      {
+        value: "Consulting & business services",
+        label: "Consulting & business services",
+        description: "Consulting, advisory, operations, sales or real estate",
+      },
+      {
+        value: "Creative, media & marketing",
+        label: "Creative, media & marketing",
+        description: "Design, advertising, content or entertainment",
+      },
+      {
+        value: "Education & research",
+        label: "Education & research",
+        description: "Teaching, academia, science or R&D",
+      },
+      {
+        value: "Other",
+        label: "Another field or situation",
+        description: "Government, nonprofit, retail, hospitality, student or retired",
+      },
     ],
+    otherLabel: "Your field or current situation",
+    otherPlaceholder: "Tell us what best describes you",
   },
   {
     id: "sleepChallenges",
@@ -179,16 +214,22 @@ export function PostJoinSurvey({ open, email, onClose, onComplete }) {
 
           <div className="survey-choices" role={question.multiple ? "group" : "radiogroup"} aria-label={question.title}>
             {question.options.map((option) => {
-              const selected = selectedValues.includes(option);
+              const optionValue = typeof option === "string" ? option : option.value;
+              const optionLabel = typeof option === "string" ? option : option.label;
+              const optionDescription = typeof option === "string" ? "" : option.description;
+              const selected = selectedValues.includes(optionValue);
               return (
-                <label className={`survey-choice${selected ? " is-selected" : ""}`} key={option}>
+                <label className={`survey-choice${optionDescription ? " has-description" : ""}${selected ? " is-selected" : ""}`} key={optionValue}>
                   <input
                     type={question.multiple ? "checkbox" : "radio"}
                     name={question.id}
                     checked={selected}
-                    onChange={() => selectOption(option)}
+                    onChange={() => selectOption(optionValue)}
                   />
-                  <span>{option}</span>
+                  <span className="survey-choice__copy">
+                    <span className="survey-choice__title">{optionLabel}</span>
+                    {optionDescription && <small>{optionDescription}</small>}
+                  </span>
                   <i aria-hidden="true">{question.multiple ? "✓" : "•"}</i>
                 </label>
               );
@@ -197,12 +238,12 @@ export function PostJoinSurvey({ open, email, onClose, onComplete }) {
 
           {otherSelected && (
             <label className="survey-other">
-              <span>Tell us a little more</span>
+              <span>{question.otherLabel || "Tell us a little more"}</span>
               <input
                 type="text"
                 value={answers[`${question.id}Other`]}
                 onChange={(event) => setAnswers((current) => ({ ...current, [`${question.id}Other`]: event.target.value }))}
-                placeholder="Type your answer"
+                placeholder={question.otherPlaceholder || "Type your answer"}
                 autoFocus
               />
             </label>
