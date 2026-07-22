@@ -18,7 +18,6 @@ export function RecoveryHero() {
         loop
         playsInline
         preload="auto"
-        poster={`${base}assets/somni-recovery-hero-wide.png`}
         aria-hidden="true"
       >
         <source media="(max-width: 700px)" src={`${base}assets/somni-hero-mobile-v2.mp4`} type="video/mp4" />
