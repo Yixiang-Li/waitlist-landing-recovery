@@ -41,6 +41,7 @@ export function App() {
         <RecoveryHero />
         <SectionTransition tone="hero" />
         <RecoveryJourney />
+        <SectionTransition tone="waitlist" />
         <RecoveryWaitlist
           waitlistCount={waitlistCount}
           onCountGrowth={incrementWaitlist}

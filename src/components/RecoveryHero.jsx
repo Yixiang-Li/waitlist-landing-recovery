@@ -1,5 +1,8 @@
+import { useState } from "react";
+
 export function RecoveryHero() {
   const base = import.meta.env.BASE_URL;
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   function handleWaitlistClick(event) {
     const target = document.getElementById("waitlist-count") || document.getElementById("join-waitlist");
@@ -19,10 +22,15 @@ export function RecoveryHero() {
         playsInline
         preload="auto"
         aria-hidden="true"
+        onPlaying={() => setVideoPlaying(true)}
       >
         <source media="(max-width: 700px)" src={`${base}assets/somni-hero-mobile-v2.mp4`} type="video/mp4" />
         <source src={`${base}assets/somni-hero-wide-v2.mp4`} type="video/mp4" />
       </video>
+      <picture className={`recovery-hero__poster${videoPlaying ? " is-hidden" : ""}`} aria-hidden="true">
+        <source media="(max-width: 700px)" srcSet={`${base}assets/somni-hero-poster-mobile.jpg`} />
+        <img src={`${base}assets/somni-hero-poster-wide.jpg`} alt="" />
+      </picture>
       <div className="recovery-hero__veil" />
 
       <header className="recovery-nav">
