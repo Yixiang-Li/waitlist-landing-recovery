@@ -41,12 +41,14 @@ export function App() {
         <RecoveryHero />
         <SectionTransition tone="hero" />
         <RecoveryJourney />
-        <SectionTransition tone="waitlist" />
-        <RecoveryWaitlist
-          waitlistCount={waitlistCount}
-          onCountGrowth={incrementWaitlist}
-          onJoined={handleJoined}
-        />
+        <div className="waitlist-zone">
+          <SectionTransition tone="waitlist" />
+          <RecoveryWaitlist
+            waitlistCount={waitlistCount}
+            onCountGrowth={incrementWaitlist}
+            onJoined={handleJoined}
+          />
+        </div>
       </main>
       <PostJoinSurvey
         open={isSurveyOpen}
